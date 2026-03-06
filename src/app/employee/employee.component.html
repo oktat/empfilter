@@ -1,0 +1,37 @@
+<h1>Dolgozók</h1>
+
+<table class="table table-striped" [formGroup]="employeeForm">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Név</th>
+            <th>Település</th>
+            <th>Fizetés</th>
+        </tr>
+        <tr>
+            <th>
+                <input type="text" formControlName="id">
+            </th>
+            <th>
+                <input type="text" formControlName="name">
+            </th>
+            <th>
+                <input type="text" formControlName="city">
+            </th>
+            <th>
+                <input type="text" formControlName="salary">
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @for(emp of (employees | empfilter: employeeForm.value); track emp.id){
+            <tr>
+                <td>{{emp.id}}</td>
+                <td>{{emp.name}}</td>
+                <td>{{emp.city}}</td>
+                <td>{{emp.salary}}</td>
+            </tr>
+
+        }
+    </tbody>
+</table>
